@@ -1,4 +1,4 @@
-const C='planner-2',F=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+const C='planner-3',F=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('planner-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;const own=u.origin===location.origin;if(!own&&!(/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)||u.href.startsWith('https://www.gstatic.com/firebasejs/')))return;
